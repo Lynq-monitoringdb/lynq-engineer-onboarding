@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LYNQ Sentinel — Engineer Onboarding</title>
+<meta name="description" content="Lynq Sentinel engineer onboarding preview." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<button class="menu-btn" aria-label="Toggle contents" onclick="document.body.classList.toggle('nav-open')">☰ Contents</button>
+<aside class="sidebar">
+  <div class="brand"><span class="mark">◈</span><div><b>LYNQ</b> Sentinel<small>Engineer onboarding</small></div></div>
+  <nav><ol><li><a href="#1-what-lynq-is"><span class="n">01</span>What Lynq is</a></li>
+<li><a href="#2-the-loop-we-sell"><span class="n">02</span>The loop we sell</a></li>
+<li><a href="#3-platform-modules"><span class="n">03</span>Platform modules</a><ul><li><a class="" href="#fleet-connection-observation">Fleet connection &amp; observation</a></li><li><a class="" href="#evidence-memory-signals-over-time">Evidence &amp; memory (signals over time)</a></li><li><a class="" href="#ask-governed-qa">Ask (governed Q&amp;A)</a></li><li><a class="" href="#optimization-workload-intelligence">Optimization &amp; workload intelligence</a></li><li><a class="" href="#remediation-safe-change">Remediation &amp; safe change</a></li><li><a class="" href="#agent-runtime-playbooks-the-orchestrator">Agent runtime &amp; playbooks (the orchestrator)</a></li><li><a class="" href="#intelligence-semantic-layer-vision-partly-built">Intelligence / semantic layer (vision, partly built)</a></li><li><a class="" href="#operator-dashboard">Operator dashboard</a></li><li><a class="opt" href="#optional-vertical-packs">Optional vertical packs</a></li></ul></li>
+<li><a href="#4-module-capability-reference"><span class="n">04</span>Module capability reference</a><ul><li><a class="" href="#connection-onboarding-and-fleet-registry">Connection, onboarding, and fleet registry</a></li><li><a class="" href="#observation-scans-and-snapshots">Observation, scans, and snapshots</a></li><li><a class="" href="#drift-and-change-detection">Drift and change detection</a></li><li><a class="" href="#health-and-query-performance">Health and query performance</a></li><li><a class="" href="#operational-memory-and-search">Operational memory and search</a></li><li><a class="" href="#ask-governed-qa">Ask (governed Q&amp;A)</a></li><li><a class="" href="#insights-and-fleet-briefing">Insights and fleet briefing</a></li><li><a class="" href="#knowledge-catalog">Knowledge catalog</a></li><li><a class="" href="#optimization-opportunities">Optimization opportunities</a></li><li><a class="" href="#remediation-approvals-and-rollback">Remediation, approvals, and rollback</a></li><li><a class="" href="#post-scan-orchestration-service-pipelines">Post-scan orchestration (service pipelines)</a></li><li><a class="" href="#enterprise-agent-runtime-orchestrator-and-tools">Enterprise agent runtime, orchestrator, and tools</a></li><li><a class="" href="#semantic-model-and-analytics-queries">Semantic model and analytics queries</a></li><li><a class="" href="#learning-patterns-and-governed-proposals">Learning, patterns, and governed proposals</a></li><li><a class="" href="#alerts-and-notifications">Alerts and notifications</a></li><li><a class="" href="#audit-trail">Audit trail</a></li><li><a class="" href="#usage-metering-and-quotas">Usage metering and quotas</a></li><li><a class="" href="#connectors-by-engine">Connectors by engine</a></li><li><a class="" href="#command-line-interface-cli">Command-line interface (CLI)</a></li><li><a class="" href="#operator-dashboard-operate-mode">Operator dashboard (Operate mode)</a></li><li><a class="" href="#authentication-rbac-and-pilot-profiles">Authentication, RBAC, and pilot profiles</a></li><li><a class="opt" href="#optional-customer-intelligence-abcl">Optional: customer intelligence (ABCL)</a></li><li><a class="" href="#evaluation-and-pilot-operations-engineering-honesty">Evaluation and pilot operations (engineering honesty)</a></li></ul></li>
+<li><a href="#5-agent-capabilities-in-plain-english"><span class="n">05</span>Agent capabilities in plain English</a></li>
+<li><a href="#6-architecture-at-a-glance"><span class="n">06</span>Architecture at a glance</a></li>
+<li><a href="#7-connectors"><span class="n">07</span>Connectors</a></li>
+<li><a href="#8-repository-map"><span class="n">08</span>Repository map</a></li>
+<li><a href="#9-day-1-setup"><span class="n">09</span>Day 1 setup</a></li>
+<li><a href="#10-safety-rules-never-break"><span class="n">10</span>Safety rules (never break)</a></li>
+<li><a href="#11-tests-and-code-standards"><span class="n">11</span>Tests and code standards</a></li>
+<li><a href="#12-more-reading"><span class="n">12</span>More reading</a></li>
+<li><a href="#13-first-week-checklist"><span class="n">13</span>First week checklist</a></li></ol></nav>
+  <div class="side-foot">Preview build · source: <code>ENGINEER_ONBOARDING.md</code></div>
+</aside>
+<main>
+  <header class="hero">
+    <p class="eyebrow">sentinel-dba · onboarding</p>
+    <h1>Sentinel — Engineer Onboarding</h1>
+    <div class="intro"><p>Welcome to the Sentinel DBA codebase (<code>sentinel-dba/</code>). This guide is for engineers joining the Lynq team. It explains what we are building, what works today, what does not yet, and how to get productive in your first week.</p>
+<p><strong>Related:</strong> <span class="ref" title="Repo path: ../../AGENTS.md"><code>AGENTS.md</code></span> (commands and safety rules), <span class="ref" title="Repo path: pilot/"><code>docs/pilot/</code></span> (operator runbooks), and <span class="ref" title="Repo path: ../../config/capability-manifest.json"><code>config/capability-manifest.json</code></span> (the honest shipped-vs-partial record; ignore stale rows that mention removed <code>insforge</code> / <code>lynq-core</code> trees).</p></div>
+  </header>
+<section id="1-what-lynq-is" class="sec">
+<h2><span class="num">01</span>What Lynq is</h2>
+<p>Think of Lynq as the <strong>conductor of an orchestra of databases</strong>. Your customers run Postgres, MySQL, Redis, MongoDB and more. Each is a skilled player, but nobody is listening to all of them at once, remembering what happened last Tuesday, or stepping in when one goes out of tune. Lynq sits beside the fleet (never inside it), listens through read-only connectors, remembers what it hears, reasons about it, and, when something should change, proposes the change and waits for a human to approve it.</p>
+<p>Put another way, Lynq is two things we are building together:</p>
+<ol><li><strong>An agentic DBMS orchestrator</strong>: agents that observe databases, diagnose problems, and propose safe fixes under strict governance.</li><li><strong>A data-connected inference layer</strong>: a place where questions ("why is checkout slow?", "which tables changed this week?") are answered from real evidence about your schemas, workloads, and history rather than from a model's guesswork.</li></ol>
+<p><strong>Where we honestly are.</strong> Today we do solid read-only observation of Postgres and MySQL (Redis and MongoDB are beta), evidence-first Q&amp;A, a catalogue-based approval-gated fix flow, a durable agent runtime for pilots, and an operator dashboard. The wider vision (a unified semantic brain across many databases, cross-database optimization, learning that improves with every incident) is partly built and partly aspirational. Each module below says which is which. Do not claim more externally than the capability manifest allows.</p>
+<p><strong>Out of scope in this repo:</strong> the legacy InsForge BaaS and the standalone <code>lynq-core/</code> were removed. Do not import from <code>@insforge/</code>, <code>backend/</code>, or <code>packages/dashboard</code>. Safe SQL validation lives in <code>src/lib/safe-validator/</code>.</p>
+</section>
+<section id="2-the-loop-we-sell" class="sec">
+<h2><span class="num">02</span>The loop we sell</h2>
+<p>Every feature should fit somewhere in this loop:</p>
+<div class="loop"><span class="step"><b>1</b>Connect</span><span class="arrow">→</span><span class="step"><b>2</b>Understand</span><span class="arrow">→</span><span class="step"><b>3</b>Reason</span><span class="arrow">→</span><span class="step"><b>4</b>Propose</span><span class="arrow">→</span><span class="step"><b>5</b>Approve</span><span class="arrow">→</span><span class="step"><b>6</b>Act</span><span class="arrow">→</span><span class="step"><b>7</b>Learn</span></div>
+<ul><li><strong>Connect</strong>: register a database with read-only credentials and check what we're allowed to see.</li><li><strong>Understand</strong>: scan schemas, workloads, and health; record what changed.</li><li><strong>Reason</strong>: answer questions and spot problems using that evidence.</li><li><strong>Propose</strong>: turn findings into a concrete, reviewable change.</li><li><strong>Approve</strong>: a human says yes or no. Agents never skip this.</li><li><strong>Act</strong>: execute the approved change safely, with rollback prepared.</li><li><strong>Learn</strong>: remember outcomes so the next diagnosis is better.</li></ul>
+<p>Today the loop is strongest from Connect through Approve. Act works for a curated catalogue of fixes. Learn is the least mature link.</p>
+</section>
+<section id="3-platform-modules" class="sec">
+<h2><span class="num">03</span>Platform modules</h2>
+<p>All code is under <code>sentinel-dba/src/</code>. Each module below states its purpose today and its direction.</p>
+<div class="sub"><h3 id="fleet-connection-observation">Fleet connection &amp; observation</h3><p><strong>Today.</strong> You register a database, Lynq probes what privileges it has, and scans it: schema snapshots, table profiles, drift, slow and live queries, health scores. Postgres and MySQL are production-grade read-only; Redis and MongoDB are beta. Change detection is <strong>poll-based</strong>: each scan compares against the last, so freshness is as good as scan frequency. It is not log/WAL/binlog streaming.</p>
+<p><strong>Direction.</strong> True log-based change capture (WAL/binlog) once it is genuinely implemented, plus continuous watching with tighter freshness. Until then we never advertise log CDC.</p>
+<p><em>Code:</em> <code>connectors/</code>, <code>onboarding/</code>, <code>observe/</code>, <code>performance/</code>, <code>services/SentinelScanService.ts</code>, <code>daemon/</code>.</p></div>
+<div class="sub"><h3 id="evidence-memory-signals-over-time">Evidence &amp; memory (signals over time)</h3><p><strong>Today.</strong> Every scan, change, alert, and decision becomes a timestamped memory event in the meta Postgres. A post-scan pipeline embeds this history so it can be searched by meaning and keyword. This timeline is the raw material for Ask, agents, and learning.</p>
+<p><strong>Direction.</strong> Richer long-term memory: per-customer policy memory, incident history, and outcome tracking that feeds back into diagnosis.</p>
+<p><em>Code:</em> <code>memory/</code>, <code>intelligence/</code>, <code>alerts/</code>.</p></div>
+<div class="sub"><h3 id="ask-governed-qa">Ask (governed Q&amp;A)</h3><p><strong>Today.</strong> Operators ask questions in plain English. Ask works out the intent, gathers evidence first (scans, memory, metrics, and guarded read-only probes), and only then writes an answer, with the sources attached. With no LLM key it falls back to template answers, which is what CI uses. Answers can stream.</p>
+<p><strong>Direction.</strong> Broader question coverage, better faithfulness scoring, and answers that draw on the semantic layer below.</p>
+<p><em>Code:</em> <code>ask/</code>, <code>eval/</code> (golden-question gates).</p></div>
+<div class="sub"><h3 id="optimization-workload-intelligence">Optimization &amp; workload intelligence</h3><p><strong>Today.</strong> Detectors look at a single database and surface evidence-backed opportunities: missing or unused indexes, stale statistics, and similar. Operators can dismiss, resolve, or reopen each one.</p>
+<p><strong>Direction.</strong> Cross-database optimization (reasoning about workloads that span multiple systems) is <strong>future work</strong>. V1 is deliberately single-database.</p>
+<p><em>Code:</em> <code>optimiser/</code>.</p></div>
+<div class="sub"><h3 id="remediation-safe-change">Remediation &amp; safe change</h3><p><strong>Today.</strong> Fixes come from a <strong>catalogue</strong>, not from free-form model output. A planner proposes one, a human approves it, a sandbox pre-flight checks it, the executor applies it, and a rollback preview exists. Every SQL statement that could mutate data goes through the safe validator, which blocks DROP, TRUNCATE, and cascading deletes unconditionally. Writes are off unless explicitly enabled.</p>
+<p><strong>Direction.</strong> A larger fix catalogue and richer rollback verification, always within the same approve-first model.</p>
+<p><em>Code:</em> <code>remediation/</code>, <code>lib/safe-validator/</code>.</p></div>
+<div class="sub"><h3 id="agent-runtime-playbooks-the-orchestrator">Agent runtime &amp; playbooks (the orchestrator)</h3><p><strong>Today.</strong> Two layers:</p>
+<ul><li><strong>Post-scan pipeline.</strong> After each successful scan, a fixed sequence runs: a monitor confirms the scan, a diagnostician looks at performance and health, a fix proposer suggests catalogue fixes, and a notifier can ping Slack. It is a deterministic state machine, not an open-ended LLM agent.</li><li><strong>Enterprise agent runtime.</strong> Teams define agents as versioned playbooks: when they run (on a schedule, on an event, or manually), which tools they may use, what data and memory they may see, and which model policy applies. Runs go through a durable, crash-safe queue and a step-by-step planner. The planner is a checklist by default; a bounded LLM planner can be switched on, with the checklist as fallback. All tool calls pass through one gateway that enforces allow-lists and permissions.</li></ul>
+<p><strong>Direction.</strong> More built-in playbooks, richer multi-step planning, and a fuller layered memory for agents (partially built). This is the heart of the "orchestrator" story.</p>
+<p><em>Code:</em> <code>agents/AgentOrchestrator.ts</code>, <code>agents/runtime/</code>.</p></div>
+<div class="sub"><h3 id="intelligence-semantic-layer-vision-partly-built">Intelligence / semantic layer (vision, partly built)</h3><p><strong>Today.</strong> We build a catalogue of entities, metrics, and join relationships from schema metadata and workload, and can route business questions to validated SQL against that model. It is partial: useful in demos and pilots, not yet a general-purpose reasoning layer.</p>
+<p><strong>Direction.</strong> This is the long-term differentiator: an inference layer that knows what your data <em>means</em> and how it is used, so that questions, optimization, and agents all reason over the same understanding across databases. Learning (pattern memory, governed proposals, lineage) feeds it and is also partial.</p>
+<p><em>Code:</em> <code>semantic/</code>, <code>analytics/</code>, <code>learning/</code>.</p></div>
+<div class="sub"><h3 id="operator-dashboard">Operator dashboard</h3><p><strong>Today.</strong> A React app at <code>/dashboard/</code> with two lenses. The default "operate" view covers the fleet overview, Ask, data sources, insights, alerts, optimization, approvals, memory and learning, knowledge, agents and runs, audit, usage, and settings. Pages live in <code>dashboard/src/pages/</code> and navigation in <code>dashboard/src/nav/productNav.ts</code>.</p>
+<p><strong>Direction.</strong> Make the approve-and-learn parts of the loop feel as good as the observe parts.</p></div>
+<div class="optional"><h3 id="optional-vertical-packs">Optional vertical packs<span class="badge">optional</span></h3><p><strong>Interactions (customer intelligence)</strong> is an optional vertical that ingests customer interaction data and runs insight agents, sharing the same API shell, audit, and agent runtime. It is off unless <code>ABCL_INTERACTIONS_ENABLED=true</code> and is not required for core DBA work.</p></div>
+</section>
+<section id="4-module-capability-reference" class="sec">
+<h2><span class="num">04</span>Module capability reference</h2>
+<p>This section is the module-by-module honesty map: what operators and integrators get <strong>today</strong>, what is <strong>not</strong> there yet, and where the code lives. Status lines up with <code>sentinel-*</code> and <code>enterprise-*</code> rows in <span class="ref" title="Repo path: ../../config/capability-manifest.json"><code>config/capability-manifest.json</code></span> (skip legacy <code>insforge</code> / <code>lynq-core</code> entries — those trees are gone from this repo).</p>
+<div class="sub"><h3 id="connection-onboarding-and-fleet-registry">Connection, onboarding, and fleet registry</h3><p><strong>Can do today</strong></p>
+<ul><li>Register databases per tenant with encrypted connection strings and display names.</li><li>Run privilege and capability probes so onboarding reports what Lynq can read (and whether writes could ever be enabled).</li><li>Advertise change-stream mode honestly as <code>none</code> or <code>poll</code> only — never <code>log_cdc</code> until real WAL/binlog capture ships.</li><li>List, show, and target databases by UUID or name from CLI, API, and dashboard Data sources.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Automatic discovery of every instance in a cloud account without explicit registration.</li><li>Unified fleet policy that auto-fixes weak credentials or roles across engines.</li></ul>
+<p><em>(Primary code: <code>onboarding/</code>, <code>services/SentinelControlPlaneService.ts</code>, <code>connectors/</code>.)</em></p></div>
+<div class="sub"><h3 id="observation-scans-and-snapshots">Observation, scans, and snapshots</h3><p><strong>Can do today</strong></p>
+<ul><li>Run bounded read-only scans: schema JSON and checksums, table/index profiles, metric snapshots, performance observations where the engine exposes them.</li><li>Persist each scan to meta Postgres and emit memory events for downstream search, Ask, and agents.</li><li>Trigger on demand (CLI <code>scan</code>, dashboard, API) or on an interval via the watch daemon.</li><li>Run a deterministic post-scan pipeline (monitor → diagnose → propose fixes → optional Slack notify).</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Sub-second continuous observation without polling; freshness is scan interval plus configured SLA bounds.</li><li>Identical depth of inventory and workload stats on Redis and MongoDB as on Postgres and MySQL.</li></ul>
+<p><em>(Primary code: <code>services/SentinelScanService.ts</code>, <code>observe/</code>, <code>performance/</code>, <code>daemon/</code>, <code>agents/AgentOrchestrator.ts</code>.)</em></p></div>
+<div class="sub"><h3 id="drift-and-change-detection">Drift and change detection</h3><p><strong>Can do today</strong></p>
+<ul><li>Compare successive schema snapshots and surface drift (tables, columns, indexes) as canonical change events.</li><li>Emit poll-driven events for schema change, drift, migration hints, performance shifts, and scan completion.</li><li>Feed those events into memory, alerts, and operator views.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>True log-based CDC (Postgres WAL, MySQL binlog, Debezium-style offsets, Redis Streams as a productized feed).</li><li>Near-real-time lag metrics tied to replication slots or binlog positions.</li></ul>
+<p><em>(Primary code: <code>observe/change-events/</code>, <code>docs/pilot/POLL_CHANGE_DETECTION.md</code> — capability <code>sentinel-poll-change-detection</code>.)</em></p></div>
+<div class="sub"><h3 id="health-and-query-performance">Health and query performance</h3><p><strong>Can do today</strong></p>
+<ul><li>Per-database health checks and fleet rollups on the dashboard Overview.</li><li>Slow-query and live-query style reads on Postgres and MySQL when privileges and engine views allow.</li><li>CLI helpers for <code>slow-queries</code>, <code>live-queries</code>, <code>metrics</code>, and <code>schema</code> on a registered ref.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Production-grade query analytics on Redis or MongoDB (MongoDB blocks broad document scans; no full <code>system.profile</code> path).</li><li>Cross-database “one health score” that weights dependencies between systems.</li></ul>
+<p><em>(Primary code: <code>connectors/*</code>, <code>performance/</code>, CLI under <code>cli/commands/</code>.)</em></p></div>
+<div class="sub"><h3 id="operational-memory-and-search">Operational memory and search</h3><p><strong>Can do today</strong></p>
+<ul><li>Append-only operational memory: scans, schema changes, alerts, agent checkpoints, and related evidence with severity and typing.</li><li>Hybrid semantic + keyword search over memory (CLI <code>search</code>, API, agents via tool gateway).</li><li>Reindex and inspect embedding coverage (<code>embed status</code> / <code>embed reindex</code>).</li><li>Build Ask and agent context packages from this timeline.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Six fully separated memory layers (episodic, procedural, user/team, policy) with tenant-wide governance and promotion lifecycle.</li><li>Guaranteed learning-from-outcomes that measurably improves the next proposal without human review.</li></ul>
+<p><em>(Primary code: <code>memory/</code>, <code>intelligence/</code>, <code>learning/</code> — capability <code>sentinel-ops-memory</code> is <strong>partial</strong>.)</em></p></div>
+<div class="sub"><h3 id="ask-governed-qa">Ask (governed Q&amp;A)</h3><p><strong>Can do today</strong></p>
+<ul><li>Classify bounded operator questions, gather evidence first (snapshots, memory, metrics, guarded read-only SQL probes), then narrate with citations.</li><li>Stream progress and persist auditable Ask runs; fall back to templates when no LLM key (CI path).</li><li>Evidence-first synthesis for non-catalogue intents when enabled; catalogue intents stay the high-precision fast path.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Answer every arbitrary natural-language question with production SLA across all engines and tenants.</li><li>Faithfulness scoring wired as a hard gate on every pilot answer (eval suite exists but is not all-in-one CI).</li></ul>
+<p><em>(Primary code: <code>ask/</code>, <code>eval/</code> — capability <code>sentinel-governed-ask</code> is <strong>production</strong> for stated pilot scope.)</em></p></div>
+<div class="sub"><h3 id="insights-and-fleet-briefing">Insights and fleet briefing</h3><p><strong>Can do today</strong></p>
+<ul><li>Fleet briefing highlights ranked by severity (persona-aware in demo profiles).</li><li>Combine briefing cards with open alerts on the Insights page for a single “what needs attention” view.</li><li>Surface compact learned-insight chips on Overview and Knowledge when a database is selected.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Auto-remediation from an insight card without going through Approvals.</li><li>Customer-intelligence insight waves on Operate Insights (those live under ABCL when enabled).</li></ul>
+<p><em>(Primary code: API briefing + alerts routes, <code>alerts/</code>, dashboard <code>InsightsPage.tsx</code>, <code>OverviewPage.tsx</code>.)</em></p></div>
+<div class="sub"><h3 id="knowledge-catalog">Knowledge catalog</h3><p><strong>Can do today</strong></p>
+<ul><li>Browse unified semantic context panels: entities, metrics, joins, and refresh status tied to Sentinel-scoped semantic refresh.</li><li>Attach knowledge fixtures and operator notes where configured (including ABCL knowledge packs when that vertical is on).</li><li>Cross-link memory search and learning candidates from the Knowledge page.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Enterprise-wide semantic ownership, sensitivity labels, and external lineage ingestion across many databases.</li><li>Full “knowledge graph network” (KGN) product — dashboard <strong>KGN setup</strong> is readiness/planning, not GA graph delivery.</li></ul>
+<p><em>(Primary code: <code>semantic/</code>, <code>knowledge</code> config, dashboard <code>KnowledgePage.tsx</code>, <code>kgn/</code>.)</em></p></div>
+<div class="sub"><h3 id="optimization-opportunities">Optimization opportunities</h3><p><strong>Can do today</strong></p>
+<ul><li>Run single-database detectors after scans: missing/unused indexes, duplicated query patterns, stale statistics, and similar evidence-backed opportunities.</li><li>Persist opportunities with dismiss, resolve, and reopen operator actions in API, CLI, and Optimize page.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Cross-database placement, movement-cost reasoning, or governed automatic execution of optimizations.</li><li>Optimizer parity on Redis/MongoDB compared with Postgres/MySQL.</li></ul>
+<p><em>(Primary code: <code>optimiser/</code>, dashboard <code>OptimizePage.tsx</code> — capability <code>cross-database-optimizer</code> is <strong>partial</strong>, V1 single-DB.)</em></p></div>
+<div class="sub"><h3 id="remediation-approvals-and-rollback">Remediation, approvals, and rollback</h3><p><strong>Can do today</strong></p>
+<ul><li>Plan fixes only from a <strong>catalogue</strong> (plus optional LLM rank/explain — never invent SQL).</li><li>Human approve or reject; enforce write kill-switches and RBAC scopes.</li><li>Sandbox pre-flight, safe-validator on every mutating statement (DROP/TRUNCATE/CASCADE blocked unconditionally), execute, rollback preview, and rollback execute where supported.</li><li>Full CLI <code>fix</code> subcommands and dashboard Approvals queue.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Arbitrary LLM-generated DDL/DML in production.</li><li>Schema-migration proposals from intent-safe-migrate listed in the same Approvals UI (demo path exists separately).</li><li>Large automated rollback verification against live replicas.</li></ul>
+<p><em>(Primary code: <code>remediation/</code>, <code>lib/safe-validator/</code> — capability <code>sentinel-safe-remediation</code> is <strong>production</strong>.)</em></p></div>
+<div class="sub"><h3 id="post-scan-orchestration-service-pipelines">Post-scan orchestration (service pipelines)</h3><p><strong>Can do today</strong></p>
+<ul><li>Fixed after-scan sequence: confirm scan, performance/health diagnosis, catalogue fix proposals, optional notifications.</li><li>Integrate with remediation and memory without agents writing directly to customer databases.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Replace the enterprise runtime with fully dynamic LLM-only orchestration (by design).</li><li>Persist these workflows as versioned agent definitions with deployment rollback (that belongs to the runtime below).</li></ul>
+<p><em>(Primary code: <code>agents/AgentOrchestrator.ts</code>, <code>core/bootstrap.ts</code> — capability <code>sentinel-agent-orchestration</code> is <strong>partial</strong>.)</em></p></div>
+<div class="sub"><h3 id="enterprise-agent-runtime-orchestrator-and-tools">Enterprise agent runtime, orchestrator, and tools</h3><p><strong>Can do today</strong></p>
+<ul><li>Versioned agent definitions, deployments, schedules, event hooks, and manual starts (webhooks rejected by design).</li><li>Durable run queue, crash-safe worker, step checkpoints, usage metering hooks.</li><li>Single <strong>tool gateway</strong>: allow-listed tools only, read-only and admin tools enforced, writes refused at the gateway.</li><li>Bounded LLM planner/replanner with deterministic checklist fallback; dashboard Agents and Agent runs with raw checkpoint detail.</li><li>Queue SLO metrics and alert JSON for pilot monitoring.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Multi-region HA worker fleet on a single-node pilot topology.</li><li>Agents that reason across multiple customer databases in one run as a GA feature.</li><li>Polished planner-mode badges everywhere in the UI (checkpoint JSON is the source of truth today).</li></ul>
+<p><em>(Primary code: <code>agents/runtime/</code>, OpenAPI <code>agent-lifecycle.yaml</code> — capability <code>enterprise-agent-runtime</code> is <strong>production</strong> for pilot scope.)</em></p></div>
+<div class="sub"><h3 id="semantic-model-and-analytics-queries">Semantic model and analytics queries</h3><p><strong>Can do today</strong></p>
+<ul><li>Refresh entity catalog, metric definitions, and join graph from schema metadata and workload signals.</li><li>Route validated business questions to SQL against that model; run analytics queries with validation gates.</li><li>Golden analytics eval in CI for regression signal.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Tenant-wide cross-database semantic contract shared by every connector.</li><li>Domain filtering, external BI lineage, and enterprise data-governance workflows.</li></ul>
+<p><em>(Primary code: <code>semantic/</code>, <code>analytics/</code> — capability <code>sentinel-semantic-analytics</code> is <strong>partial</strong>.)</em></p></div>
+<div class="sub"><h3 id="learning-patterns-and-governed-proposals">Learning, patterns, and governed proposals</h3><p><strong>Can do today</strong></p>
+<ul><li>Record schema-change artifacts, pattern memory, lineage hints, and human-reviewed learning proposals.</li><li>Dashboard panels for governed learning candidates tied to real APIs.</li><li>Continuous learning services exercised in partial release gates.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Replay/canary promotion of learned patterns with versioned rollback and policy approval.</li><li>Provable improvement loops that change agent behavior without operator sign-off.</li></ul>
+<p><em>(Primary code: <code>learning/</code> — overlaps <code>sentinel-ops-memory</code> and <code>enterprise-context-memory</code> gaps.)</em></p></div>
+<div class="sub"><h3 id="alerts-and-notifications">Alerts and notifications</h3><p><strong>Can do today</strong></p>
+<ul><li>Evaluate alert rules against fleet and memory signals; persist alert records with severity.</li><li>Acknowledge and resolve alerts from CLI and dashboard Alerts.</li><li>Dispatch notifications (e.g. Slack) from orchestration and notification services when configured.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Built-in PagerDuty/Opsgenie paging — pilot ops still wire <code>/metrics</code> and external paging manually.</li><li>Alert correlation across ABCL and Operate as one unified incident object.</li></ul>
+<p><em>(Primary code: <code>alerts/</code>, <code>notifications/</code>.)</em></p></div>
+<div class="sub"><h3 id="audit-trail">Audit trail</h3><p><strong>Can do today</strong></p>
+<ul><li>Persist structured audit events for database touches, remediation steps, and governed workflows.</li><li>Browse audit log in the dashboard with tenant scoping.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>One shared trace envelope tying audit, model telemetry, and agent tool spans across every subsystem.</li><li>Export to customer SIEM with signed attestations as a shipped connector.</li></ul>
+<p><em>(Primary code: <code>audit/</code> — capability <code>sentinel-audit</code> is <strong>partial</strong>.)</em></p></div>
+<div class="sub"><h3 id="usage-metering-and-quotas">Usage metering and quotas</h3><p><strong>Can do today</strong></p>
+<ul><li>Track daily/hourly usage counters (e.g. agent runs, tool calls) per tenant against configured quotas.</li><li>Dashboard Usage page and runtime SLO panels for pilot capacity conversations.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Billing-grade metering, invoices, or hard global throttling on every API surface.</li><li>Per-operator seat licensing.</li></ul>
+<p><em>(Primary code: <code>usage/</code>, dashboard <code>UsagePage.tsx</code>, <code>UsageQuotaPanel</code>.)</em></p></div>
+<div class="sub"><h3 id="connectors-by-engine">Connectors by engine</h3><p><strong>Postgres — can do today:</strong> production read-only observation, scans, drift, performance, poll change detection, and remediation when writes are enabled and approved. <strong>Cannot yet:</strong> <code>log_cdc</code> / WAL streaming. (<code>PostgresSentinelConnector.ts</code>, capability <code>sentinel-postgres-observation</code>.)</p>
+<p><strong>MySQL — can do today:</strong> production read-only registration, introspection, bounded scans, <code>performance_schema</code> stats when available, poll change detection, remediation dialect support. <strong>Cannot yet:</strong> binlog CDC advertisement; default CI gate still leans on mocked/integration-opt-in live MySQL. (<code>MySQLSentinelConnector.ts</code>, capability <code>sentinel-mysql-observation</code>.)</p>
+<p><strong>Redis — can do today:</strong> beta read-only PING/INFO/DBSIZE/SCAN/SLOWLOG probes, cost previews, poll-style keyspace freshness signals. <strong>Cannot yet:</strong> production GA claim, Cluster/Sentinel topology routing, deep semantic/remediation parity, Redis Streams as CDC. (<code>RedisSentinelConnector.ts</code>, capability <code>sentinel-redis-observation</code> <strong>partial</strong>.)</p>
+<p><strong>MongoDB — can do today:</strong> beta read-only ping/serverStatus/listCollections/collStats, catalog cost preview, poll catalog freshness. <strong>Cannot yet:</strong> production GA, sharded/mongos support, change streams, broad query profiling, deep remediation. (<code>MongoDBSentinelConnector.ts</code>, capability <code>sentinel-mongodb-observation</code> <strong>partial</strong>.)</p>
+<p><strong>All engines — cannot do today:</strong> connector-initiated writes except through approved remediation; log-based CDC as a sold feature.</p>
+<p><em>(Shared: <code>connector-types.ts</code>, <code>lib/ReadOnlyGuard.ts</code>, <code>lib/WriteGuard.ts</code>.)</em></p></div>
+<div class="sub"><h3 id="command-line-interface-cli">Command-line interface (CLI)</h3><p><strong>Can do today</strong></p>
+<ul><li>Fleet lifecycle: <code>db add</code> / <code>list</code> / <code>show</code>, <code>scan</code>, <code>watch</code>, memory listing, hybrid <code>search</code>, embedding utilities.</li><li>Observation drill-down: <code>schema</code>, <code>metrics</code>, <code>slow-queries</code>, <code>live-queries</code>.</li><li>Governed change: full <code>fix</code> propose → approve → execute → rollback flow.</li><li>Ask against a database ref; list and inspect <code>agent-runs</code>; manage <code>api-key</code>; optional <code>mcp-serve</code> and pilot bootstrap helpers.</li><li>JSON output mode and tenant <code>--customer-id</code> on all commands.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Every dashboard-only workflow (some semantic/knowledge edits are UI-first).</li><li>Interactive TUI or offline mode without the meta database.</li></ul>
+<p><em>(Primary code: <code>cli/</code> — shares <code>core/bootstrap.ts</code> with the API.)</em></p></div>
+<div class="sub"><h3 id="operator-dashboard-operate-mode">Operator dashboard (Operate mode)</h3><p>Pages are grouped by <strong>job</strong>, not by HTTP paths:</p>
+<div class="table-wrap"><table><thead><tr><th>Area</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>Overview</strong></td><td>Fleet health summary, briefing shortcuts, compact learned insights.</td></tr><tr><td><strong>Ask your data</strong></td><td>Governed Q&amp;A composer and streamed answers with evidence.</td></tr><tr><td><strong>Data sources</strong></td><td>Register connections, trigger scans, view per-DB status.</td></tr><tr><td><strong>Insights</strong></td><td>Ranked briefing highlights plus recent alert cards.</td></tr><tr><td><strong>Alerts</strong></td><td>Open alerts, severity, acknowledge/resolve style workflows.</td></tr><tr><td><strong>Optimize</strong></td><td>Review, dismiss, resolve, or reopen optimization opportunities.</td></tr><tr><td><strong>Approvals queue</strong></td><td>Pending catalogue fixes, approve/reject, execution status.</td></tr><tr><td><strong>Memory and learning</strong></td><td>Timeline search, patterns, governed learning candidates.</td></tr><tr><td><strong>Knowledge catalog</strong></td><td>Semantic entities/metrics/joins and unified context panels.</td></tr><tr><td><strong>Agents</strong></td><td>Definitions, versions, deployments, schedules.</td></tr><tr><td><strong>Agent runs</strong></td><td>Live and historical runs, checkpoints, planner sources.</td></tr><tr><td><strong>KGN setup</strong></td><td>Readiness for knowledge-graph-style rollouts (advanced).</td></tr><tr><td><strong>Settings</strong></td><td>Profile, API keys, environment hints.</td></tr><tr><td><strong>Audit log</strong></td><td>Structured audit events for compliance review.</td></tr><tr><td><strong>Usage</strong></td><td>Quotas, consumption, runtime SLO snapshots.</td></tr></tbody></table></div>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Parity for every ABCL customer-intelligence screen while <code>ABCL_INTERACTIONS_ENABLED</code> is off (those routes live under <strong>Understand customers</strong>, not core Operate).</li><li>Fully guided “one-click pilot” inside the UI without reading pilot runbooks.</li></ul>
+<p><em>(Primary code: <code>dashboard/src/pages/</code>, navigation <code>dashboard/src/nav/productNav.ts</code> — capability <code>sentinel-dashboard</code> is <strong>production</strong>.)</em></p></div>
+<div class="sub"><h3 id="authentication-rbac-and-pilot-profiles">Authentication, RBAC, and pilot profiles</h3><p><strong>Can do today</strong></p>
+<ul><li>API keys with scopes, route-level enforcement matrix, tenant isolation, rate limits.</li><li>Staging/pilot/demo profiles that flip auth, write gates, and feature flags (<code>SENTINEL_PROFILE</code>, pilot docs).</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>End-user SSO for operators inside the dashboard (keys and deployment auth are the pilot path).</li><li>Fine-grained per-table ABAC on customer data beyond connector read-only guarantees.</li></ul>
+<p><em>(Primary code: <code>auth/</code>, <code>lib/staging-profile.ts</code> — capability <code>sentinel-api-key-rbac</code> is <strong>production</strong>.)</em></p></div>
+<div class="optional"><h3 id="optional-customer-intelligence-abcl">Optional: customer intelligence (ABCL)<span class="badge">optional</span></h3><p><strong>Can do today (when enabled)</strong></p>
+<ul><li>Read-only interaction ingest, timelines, deterministic interaction Ask, agent review queues, KPI and workspace pages under <strong>Understand customers</strong>.</li><li>Sandbox corpus, eval export tooling, and pilot CI slice (<code>npm run abcl:ci</code>).</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>Live Phonify/CRM connectors and signed G0–G7 pilot bundle without the remaining gates in the manifest.</li><li>Required for core DBA Operate mode — keep it optional.</li></ul>
+<p><em>(Primary code: <code>interactions/</code> — capability <code>abcl-customer-intelligence</code> <strong>partial</strong>.)</em></p></div>
+<div class="sub"><h3 id="evaluation-and-pilot-operations-engineering-honesty">Evaluation and pilot operations (engineering honesty)</h3><p><strong>Can do today</strong></p>
+<ul><li>Golden Ask, analytics, embedding recall, synthetic pilot, and production-readiness eval scripts; <code>pilot:ci-gate</code> and preflight scripts for deploys.</li><li>Docker prod compose, health/metrics probes, meta-DB backup scripts, recovery table verification.</li></ul>
+<p><strong>Cannot do yet</strong></p>
+<ul><li>One root CI job that always runs every eval with backend/dashboard/lynq (manifest gap on <code>sentinel-evaluation-suite</code>).</li><li>Signed multi-region DR drill and automated PagerDuty wiring as shipped product.</li></ul>
+<p><em>(Primary code: <code>eval/</code>, <code>pilot/</code>, <code>scripts/</code> — capabilities <code>sentinel-evaluation-suite</code>, <code>sentinel-pilot-operations</code> <strong>partial</strong>.)</em></p></div>
+</section>
+<section id="5-agent-capabilities-in-plain-english" class="sec">
+<h2><span class="num">05</span>Agent capabilities in plain English</h2>
+<p>Agents are assistants with a very short leash.</p>
+<p><strong>What agents can do today</strong></p>
+<ul><li>Read fleet health, schema snapshots, and metrics through connectors.</li><li>Search operational memory by meaning and keyword.</li><li>Summarize performance diagnoses.</li><li>Propose fixes into the approval queue and preview rollbacks.</li><li>Suggest things worth learning, for governed review.</li><li>Plan multi-step runs with checkpoints; optionally use a bounded LLM for planning and narration, with a deterministic fallback always available.</li></ul>
+<p><strong>What agents will never do</strong></p>
+<ul><li>Write to a customer database directly. The tool gateway refuses any write or admin tool.</li><li>Execute an unapproved change. Execution lives only in the remediation flow behind human approval and permission scopes.</li><li>Run DROP, TRUNCATE, or cascading deletes.</li><li>Use a tool that isn't on their definition's allow-list, or one their API key lacks scope for.</li><li>Run LLM-invented DDL. Models may rank or explain catalogue fixes; they don't write the SQL.</li><li>Be started by webhook. Runs are triggered by schedule, event, or manually.</li></ul>
+<p><strong>Roadmap (not built yet)</strong></p>
+<ul><li>Agents that reason across multiple databases at once.</li><li>Learning loops that measurably improve proposals from past outcomes.</li><li>A fuller layered memory for agents.</li><li>Broader fix catalogue and more built-in playbooks.</li></ul>
+<p>More detail: <span class="ref" title="Repo path: pilot/WRITE_EXECUTE_SAFETY.md"><code>docs/pilot/WRITE_EXECUTE_SAFETY.md</code></span>, <span class="ref" title="Repo path: ../SAFETY.md"><code>docs/SAFETY.md</code></span>, <span class="ref" title="Repo path: pilot/AGENTIC_AI_PHASE1.md"><code>docs/pilot/AGENTIC_AI_PHASE1.md</code></span>.</p>
+</section>
+<section id="6-architecture-at-a-glance" class="sec">
+<h2><span class="num">06</span>Architecture at a glance</h2>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+  subgraph You [Operators]
+    UI[Dashboard]
+    CLI[CLI]
+  end
+
+  subgraph Lynq [Lynq Sentinel]
+    API[API]
+    OBS[Observe + Memory]
+    ASK[Ask]
+    OPT[Optimize]
+    REM[Remediation]
+    AG[Agents + Gateway]
+  end
+
+  META[(Meta Postgres: snapshots, memory, fixes, audit, agent queue)]
+  FLEET[(Customer databases)]
+
+  UI --&gt; API
+  CLI --&gt; API
+  API --&gt; OBS
+  API --&gt; ASK
+  API --&gt; OPT
+  API --&gt; REM
+  API --&gt; AG
+  OBS --&gt; META
+  ASK --&gt; META
+  AG --&gt; META
+  REM --&gt; META
+  OBS -. read-only .-&gt; FLEET
+  ASK -. guarded reads .-&gt; FLEET
+  REM -. writes only when approved and enabled .-&gt; FLEET</pre><figcaption>Architecture — read-only observation, approval-gated writes</figcaption></figure>
+<p>Key idea: <strong>everything reads through connectors; only the remediation path may write, and only after approval.</strong> Lynq's own state lives in the meta Postgres, separate from customer data.</p>
+<p>Design principles to internalize:</p>
+<ol><li><strong>Evidence before narrative.</strong> Gather facts first; wording comes second.</li><li><strong>Read-only by default.</strong></li><li><strong>Deterministic safety core.</strong> Mutating SQL passes the safe validator.</li><li><strong>Everything auditable.</strong> Database touches and tool calls emit audit events.</li></ol>
+</section>
+<section id="7-connectors" class="sec">
+<h2><span class="num">07</span>Connectors</h2>
+<p>Connectors are the only way Lynq touches a customer database, and each one enforces read-only guards for its engine. Postgres and MySQL are production-quality; Redis and MongoDB are beta and observation-only. All of them detect change by polling at scan time, and the onboarding flow must never claim log-based CDC until WAL/binlog capture really ships. Write capability exists only through remediation, only when write is enabled and a fix is approved. Code lives in <code>src/connectors/</code>, with shared contracts in <code>connector-types.ts</code> and guards in <code>lib/</code>.</p>
+</section>
+<section id="8-repository-map" class="sec">
+<h2><span class="num">08</span>Repository map</h2>
+<pre class="code" data-lang="text"><code>hickory-motorcycle-lynq-insforge/     # monorepo root (thin scripts → sentinel-dba)
+├── AGENTS.md                         # commands, safety rules (read first)
+├── config/capability-manifest.json   # honesty matrix
+└── sentinel-dba/
+    ├── src/          # API, CLI, and all modules above
+    ├── dashboard/    # React operator UI (Vite)
+    ├── migrations/   # Meta DB migrations
+    ├── tests/        # Integration / journey tests
+    ├── scripts/      # Setup, CI gates, demos
+    ├── fixtures/     # Golden questions, demo data
+    ├── openapi/      # Agent lifecycle and optimization contracts
+    └── docs/         # Engineering + pilot docs</code></pre>
+</section>
+<section id="9-day-1-setup" class="sec">
+<h2><span class="num">09</span>Day 1 setup</h2>
+<p><strong>Prerequisites:</strong> Node <code>&gt;=22 &lt;23</code>, npm <code>&gt;=10</code>, Docker (local meta DB plus a sample target DB).</p>
+<pre class="code" data-lang="bash"><code>cd sentinel-dba
+npm ci
+npm ci --prefix dashboard
+npm run setup:local      # creates .env, starts Docker, runs migrations</code></pre>
+<p>Prefer manual steps? <code>docker compose up -d</code>, <code>cp .env.example .env</code>, <code>npm run migrate</code>.</p>
+<p>Then run, in two terminals:</p>
+<pre class="code" data-lang="bash"><code>npm run dev              # API on :7440
+npm run dashboard:dev    # dashboard on :5174/dashboard/</code></pre>
+<p>Check <code>http://localhost:7440/health</code>, then open the dashboard. Optionally try <code>npm run demo</code>, or the CLI (<code>npm run cli -- db add</code>, <code>scan</code>, <code>ask</code>, <code>watch</code>; see <code>README.md</code>).</p>
+<p><strong>Config:</strong> copy example env files only and never commit real keys. Minimum: <code>SENTINEL_DATABASE_URL</code> (meta DB, default <code>localhost:5433</code>), <code>SENTINEL_ENCRYPTION_KEY</code> (replace the placeholder beyond CI), <code>SENTINEL_PORT</code>. LLM keys are optional; without them, CI uses hash embeddings and template answers. Local targets: meta <code>postgresql://sentinel:sentinel@localhost:5433/sentinel_meta</code>, demo shop <code>postgresql://app:app@localhost:5434/shop</code>.</p>
+<p><strong>Profiles</strong> (<code>SENTINEL_PROFILE</code>, see <span class="ref" title="Repo path: pilot/PROFILE_GUIDE.md"><code>PROFILE_GUIDE.md</code></span>): <code>default</code>/<code>ci</code> for local and tests, <code>pilot</code> or <code>staging</code> for customer-facing deploys (auth on, writes off unless explicit), <code>demo</code> for founder demos only. Never ship <code>demo</code> or bare <code>default</code> to a paid pilot.</p>
+</section>
+<section id="10-safety-rules-never-break" class="sec">
+<h2><span class="num">10</span>Safety rules (never break)</h2>
+<p>From <span class="ref" title="Repo path: ../../AGENTS.md"><code>AGENTS.md</code></span>:</p>
+<ol><li>Every migration passes the safe validator before execution.</li><li>DROP, TRUNCATE, and CASCADE DELETE are always blocked.</li><li>All connectors are read-only until a user explicitly grants write (and env kill-switches allow it).</li><li>Every database operation is logged to audit tables.</li><li>Anthropic/OpenAI calls are wrapped in Langfuse telemetry where applicable.</li></ol>
+<p>Write/execute adds defense in depth: <code>SENTINEL_WRITE_ENABLED</code>, approval gates, RBAC scopes, sandbox pre-flight. Agent tools never bypass remediation approval.</p>
+</section>
+<section id="11-tests-and-code-standards" class="sec">
+<h2><span class="num">11</span>Tests and code standards</h2>
+<p>Run from <code>sentinel-dba/</code>:</p>
+<ul><li><code>npm test</code>: full Vitest suite (DB and LLM mocked in unit tests)</li><li><code>npm run typecheck</code> and <code>npm run dashboard:typecheck</code>: strict TypeScript</li><li><code>npm run dashboard:test</code>: dashboard unit tests</li><li><code>npm run test:e2e</code>: CLI end-to-end (needs Docker)</li><li><code>npm run pilot:ci-gate</code>: <strong>the pre-merge bar</strong> for pilot-ready changes</li></ul>
+<p>Useful slices: <code>npm run test:observe-ready</code>, <code>npm run eval:ci</code> (Ask), <code>npm run eval:analytics</code>, and agent-runtime tests in <code>tests/api-agent-*.test.ts</code>.</p>
+<p>Standards: TypeScript strict, Zod on all external input, Vitest co-located (<code>*.test.ts</code>) or under <code>tests/</code> for journeys. Match the patterns of the module you touch. When you add a route, update <code>SENTINEL_RBAC_ROUTE_MATRIX</code> in <code>src/auth/rbac-route-matrix.ts</code> and its tests.</p>
+<p><strong>Where to change what:</strong> connectors in <code>src/connectors/</code>; Ask in <code>src/ask/</code>; fixes in <code>src/remediation/</code>; agent runtime in <code>src/agents/runtime/</code>; optimization in <code>src/optimiser/</code>; semantic and learning in <code>src/semantic/</code>, <code>src/analytics/</code>, <code>src/learning/</code>; UI in <code>dashboard/src/pages/</code>; meta schema in <code>migrations/</code>; profile defaults in <code>src/lib/staging-profile.ts</code>.</p>
+</section>
+<section id="12-more-reading" class="sec">
+<h2><span class="num">12</span>More reading</h2>
+<p><span class="ref" title="Repo path: ../README.md"><code>README.md</code></span> (install and CLI) · <span class="ref" title="Repo path: ../ASK_AI_ARCHITECTURE.md"><code>ASK_AI_ARCHITECTURE.md</code></span> · <span class="ref" title="Repo path: ../SAFETY.md"><code>SAFETY.md</code></span> · <span class="ref" title="Repo path: pilot/PILOT_RUNBOOK.md"><code>pilot/PILOT_RUNBOOK.md</code></span> · <span class="ref" title="Repo path: pilot/DEPLOY.md"><code>pilot/DEPLOY.md</code></span> · <span class="ref" title="Repo path: pilot/MONITORING.md"><code>pilot/MONITORING.md</code></span> · <span class="ref" title="Repo path: pilot/POLL_CHANGE_DETECTION.md"><code>pilot/POLL_CHANGE_DETECTION.md</code></span> · <span class="ref" title="Repo path: demo/FOUNDER_DEMO.md"><code>demo/FOUNDER_DEMO.md</code></span> · <span class="ref" title="Repo path: share-pack/00-INDEX.md"><code>share-pack/00-INDEX.md</code></span></p>
+</section>
+<section id="13-first-week-checklist" class="sec">
+<h2><span class="num">13</span>First week checklist</h2>
+<ul class="tasks"><li><input type="checkbox" /> Read <span class="ref" title="Repo path: ../../AGENTS.md"><code>AGENTS.md</code></span> and §1–7 of this document (through Connectors).</li><li><input type="checkbox" /> Complete Day 1 setup; hit <code>/health</code> and open the dashboard.</li><li><input type="checkbox" /> Register the demo DB and scan it with the CLI.</li><li><input type="checkbox" /> Get <code>npm test</code>, <code>npm run typecheck</code>, and <code>npm run dashboard:typecheck</code> green locally.</li><li><input type="checkbox" /> Trace one Ask request: API route → <code>AskService</code> → evidence sources.</li><li><input type="checkbox" /> Trace one scan: <code>SentinelScanService</code> → <code>AgentOrchestrator.runAfterScan</code> → optional fix proposals.</li><li><input type="checkbox" /> Open Agents and Agent runs in the dashboard; skim <code>openapi/agent-lifecycle.yaml</code>.</li><li><input type="checkbox" /> Run <code>npm run test:e2e</code> once.</li><li><input type="checkbox" /> Skim the safety rules and <code>WRITE_EXECUTE_SAFETY.md</code> before touching remediation or agent tools.</li><li><input type="checkbox" /> Make a small change in your area and run <code>npm run pilot:ci-gate</code> before opening a PR.</li></ul>
+<p>Welcome aboard. When in doubt: read-only connectors, safe validator for mutating SQL, the tool gateway for agent side effects, and audit for anything that touches a customer database.</p>
+</section>
+</main>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose',
+    themeVariables: { fontFamily: 'IBM Plex Mono, monospace', primaryColor: '#16241f', primaryBorderColor: '#3ddc97', lineColor: '#6b8f82', primaryTextColor: '#e6f1ec' } });
+  const links = [...document.querySelectorAll('.sidebar a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id)); }
+  }), { rootMargin: '-10% 0px -80% 0px' });
+  document.querySelectorAll('section.sec').forEach((s) => io.observe(s));
+  links.forEach((l) => l.addEventListener('click', () => document.body.classList.remove('nav-open')));
+</script>
+</body>
+</html>
